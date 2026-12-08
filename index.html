@@ -10,6 +10,15 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="welcome-overlay" id="welcomeOverlay">
+    <div class="welcome-box">
+      <div class="welcome-heart">💌</div>
+      <h2>Pour toi, Rakia ❤️</h2>
+      <p>3andi kelma men 9albi lik...</p>
+      <button class="open-btn" id="openBtn" type="button">Ouvrir mon message ✨</button>
+    </div>
+  </div>
+
   <div class="bg-glow bg-glow-1"></div>
   <div class="bg-glow bg-glow-2"></div>
   <div class="hearts-container" id="heartsContainer" aria-hidden="true"></div>
@@ -66,6 +75,12 @@
   <script>
     const container = document.getElementById('heartsContainer');
     const loveBtn = document.getElementById('loveBtn');
+    const welcomeOverlay = document.getElementById('welcomeOverlay');
+    const openBtn = document.getElementById('openBtn');
+
+    openBtn.addEventListener('click', () => {
+      welcomeOverlay.classList.add('hidden');
+    });
 
     function createHeart(x, y, isBurst = false) {
       const heart = document.createElement('span');
